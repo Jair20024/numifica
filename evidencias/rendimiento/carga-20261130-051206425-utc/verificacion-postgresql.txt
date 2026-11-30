@@ -1,0 +1,20 @@
+﻿         base         
+----------------------
+ numifica_rendimiento
+(1 row)
+
+ cuentas_ficticias | cuentas_con_xp | xp_total 
+-------------------+----------------+----------
+                30 |             30 |    10340
+(1 row)
+
+ intentos | uuid_distintos | cuentas_con_intentos | aciertos | errores | xp_de_intentos 
+----------+----------------+----------------------+----------+---------+----------------
+     2787 |           2787 |                   30 |      693 |    2094 |          10340
+(1 row)
+
+ sesiones | cuentas_con_sesion 
+----------+--------------------
+       31 |                 30
+(1 row)
+

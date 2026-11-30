@@ -1,0 +1,31 @@
+﻿alcance,metrica,unidad,valor,criterio,resultado
+global,promedio,ms,20.676300444760656,,
+global,mediana,ms,18.5869,,
+global,minimo,ms,0.5866,,
+global,maximo,ms,305.9998,,
+global,p90,ms,31.8671,,
+global,p95,ms,40.1771,<=2000 ms,cumple
+global,p99,ms,76.93222000000034,,
+meseta,promedio,ms,20.23664827373609,,
+meseta,mediana,ms,18.57855,,
+meseta,minimo,ms,0.5866,,
+meseta,maximo,ms,203.4185,,
+meseta,p90,ms,31.56625,,
+meseta,p95,ms,38.577225,<=2000 ms,cumple
+meseta,p99,ms,58.756405000000186,,
+global,solicitudes,solicitudes,5621,,
+global,tasa_solicitudes,solicitudes/s,14.41280081163048,,
+global,tasa_errores_http,%,0,,
+global,solicitudes_fallidas,solicitudes,0,,
+global,comprobaciones_exitosas,comprobaciones,5621,,
+global,comprobaciones_fallidas,comprobaciones,0,,
+global,iteraciones_completas,iteraciones,913,,
+global,duracion_efectiva_k6,s,390.0005331,,
+global,duracion_proceso,s,390.6096262,,
+global,codigo_salida_k6,codigo,0,,
+meseta,duracion_programada,s,300,300 s,
+meseta,muestras_vu,muestras,4866,,
+meseta,solicitudes,solicitudes,4866,,
+meseta,tasa_solicitudes,solicitudes/s,16.22,,
+meseta,vu_minimos,VU,30,30 VU,cumple
+meseta,vu_maximos,VU,30,30 VU,cumple

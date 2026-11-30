@@ -1,5 +1,5 @@
 # Conservar byte por byte las exportaciones originales de las pruebas.
 evidencias/**/*.png binary
-evidencias/**/*.json -text
-evidencias/**/*.csv -text
-evidencias/**/*.txt -text
+evidencias/**/*.json -text whitespace=cr-at-eol
+evidencias/**/*.csv -text whitespace=cr-at-eol
+evidencias/**/*.txt -text -whitespace

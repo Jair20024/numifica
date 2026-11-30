@@ -1,0 +1,13 @@
+﻿{
+    "ejecutor":  "humo",
+    "rama":  "feature/primer-grado",
+    "commit_base":  "efafe50174a23b723d25405c49fae9e1beef727e",
+    "huella_git_diff_aplicacion":  "b74775192cc02156d10f25d78ce265ce35ed3aa5",
+    "sha256_script_k6":  "80580130D460CD2636E16AA124905745B73643219FB6910408F2F000802B3895",
+    "k6":  "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "inicio_utc":  "2026-11-30T05:11:52.1852655+00:00",
+    "inicio_lima":  "2026-11-30T00:11:52.1852655-05:00",
+    "fin_utc":  "2026-11-30T05:11:54.1762102+00:00",
+    "duracion_proceso_segundos":  1.5371791,
+    "codigo_salida":  0
+}
