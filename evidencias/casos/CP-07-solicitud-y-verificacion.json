@@ -1,0 +1,49 @@
+{
+  "solicitud": {
+    "token_envio": "6e0ddcdc-9ec5-48c7-8cf7-9e1093f12a28",
+    "ejercicio_id": 11,
+    "opcion_id": 43,
+    "tiempo_seg": 0
+  },
+  "http": 200,
+  "respuesta": {
+    "es_correcto": true,
+    "xp_ganado": 20,
+    "xp_total": 20,
+    "rango": "Aprendiz",
+    "respuesta_correcta": null,
+    "explicacion": null,
+    "siguiente": {
+      "id": 5,
+      "enunciado": "¿Qué número sigue? 14, 15, 16, ___",
+      "dificultad": 1,
+      "opciones": [
+        {
+          "id": 19,
+          "texto": "16"
+        },
+        {
+          "id": 20,
+          "texto": "19"
+        },
+        {
+          "id": 17,
+          "texto": "17"
+        },
+        {
+          "id": 18,
+          "texto": "18"
+        }
+      ]
+    }
+  },
+  "antes": {
+    "intentos": 2,
+    "xp": 20
+  },
+  "despues": {
+    "intentos": 2,
+    "xp": 20
+  },
+  "filas_con_uuid": 1
+}
