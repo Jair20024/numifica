@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from getpass import getpass
 
 from sqlalchemy import select
 
@@ -6,19 +7,21 @@ from app.db import SessionLocal
 from app.models import Usuario
 from app.security import hash_password
 
-CONTRASENA_DEV = "mate1234"  # solo para desarrollo
-
 USUARIOS = [
     # usuario, nombre, alias, rol, xp
-    ("rayo",      "Mateo Rojas",      "Rayo M.",    "ESTUDIANTE", 340),
-    ("luna",      "Lucía Ramos",      "Luna R.",    "ESTUDIANTE", 720),
-    ("zorro",     "Andrés Salazar",   "Zorro A.",   "ESTUDIANTE", 650),
-    ("estrella",  "Valeria Quispe",   "Estrella V.", "ESTUDIANTE", 510),
-    ("trueno",    "Diego Flores",     "Trueno D.",  "ESTUDIANTE", 180),
-    ("nube",      "Camila Torres",    "Nube C.",    "ESTUDIANTE", 90),
+    ("rayo",      "Rayo de prueba",     "Rayo",     "ESTUDIANTE", 340),
+    ("luna",      "Luna de prueba",     "Luna",     "ESTUDIANTE", 720),
+    ("zorro",     "Zorro de prueba",    "Zorro",    "ESTUDIANTE", 650),
+    ("estrella",  "Estrella de prueba", "Estrella", "ESTUDIANTE", 510),
+    ("trueno",    "Trueno de prueba",   "Trueno",   "ESTUDIANTE", 180),
+    ("nube",      "Nube de prueba",     "Nube",     "ESTUDIANTE", 90),
     ("profesor1", "Profesor de Prueba", None,       "PROFESOR",   0),
     ("admin",     "Administrador",    None,         "ADMINISTRADOR", 0),
 ]
+
+contrasena = getpass("Clave para las cuentas locales de demostración: ")
+if len(contrasena) < 12:
+    raise SystemExit("Usa una clave de al menos 12 caracteres.")
 
 with SessionLocal() as db:
     creados = 0
@@ -27,7 +30,7 @@ with SessionLocal() as db:
             continue
         db.add(Usuario(
             usuario=usuario,
-            contrasena_hash=hash_password(CONTRASENA_DEV),
+            contrasena_hash=hash_password(contrasena),
             nombre=nombre,
             alias=alias,
             rol=rol,

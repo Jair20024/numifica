@@ -1,0 +1,5 @@
+# Conservar byte por byte las exportaciones originales de las pruebas.
+evidencias/**/*.png binary
+evidencias/**/*.json -text
+evidencias/**/*.csv -text
+evidencias/**/*.txt -text

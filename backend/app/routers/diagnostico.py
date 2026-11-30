@@ -66,15 +66,19 @@ def preguntas_diagnostico(
     db: Session = Depends(get_db),
 ):
     if db.scalar(
+        select(Ejercicio.id)
+        .where(Ejercicio.tema_id == tema_id, Ejercicio.activo.is_(True))
+        .limit(1)
+    ) is None:
+        raise HTTPException(404, "Tema sin ejercicios activos")
+
+    if db.scalar(
         select(Diagnostico.id).where(
             Diagnostico.estudiante_id == usuario.id,
             Diagnostico.tema_id == tema_id,
         )
     ) is not None:
         raise HTTPException(409, "Ya completaste este diagnóstico")
-
-    if db.get(Tema, tema_id) is None:
-        raise HTTPException(404, "Tema no encontrado")
 
     ids_guardados = db.scalars(
         select(DiagnosticoPregunta.ejercicio_id).where(
@@ -90,7 +94,7 @@ def preguntas_diagnostico(
         preguntas = db.scalars(
             select(Ejercicio)
             .options(selectinload(Ejercicio.opciones))
-            .where(Ejercicio.id.in_(ids_guardados))
+            .where(Ejercicio.id.in_(ids_guardados), Ejercicio.activo.is_(True))
         ).all()
     else:
         preguntas = []

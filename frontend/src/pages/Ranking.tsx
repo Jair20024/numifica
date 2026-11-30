@@ -10,7 +10,7 @@ export default function Ranking() {
 
   return (
     <div>
-      <h1 className="mb-5 text-3xl font-extrabold">Tabla de clasificación - 6to B</h1>
+      <h1 className="mb-5 text-3xl font-extrabold">Tabla de clasificación - Primer grado</h1>
 
       {isLoading && <p>Cargando…</p>}
       {error && <p className="font-semibold text-error">{error.message}</p>}

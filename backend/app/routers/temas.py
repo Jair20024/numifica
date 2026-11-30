@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import requiere_rol
-from app.models import Tema, Usuario
+from app.models import Ejercicio, Tema, Usuario
 from app.schemas import TemaOut
 
 router = APIRouter(prefix="/api", tags=["temas"])
@@ -16,7 +16,13 @@ def listar_temas(
     db: Session = Depends(get_db),
 ):
     temas = db.scalars(
-        select(Tema).order_by(Tema.id)
+        select(Tema)
+        .where(
+            select(Ejercicio.id)
+            .where(Ejercicio.tema_id == Tema.id, Ejercicio.activo.is_(True))
+            .exists()
+        )
+        .order_by(Tema.id)
     ).all()
 
     return [
